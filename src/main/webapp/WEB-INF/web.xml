@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0"
+         metadata-complete="true">
+
+    <display-name>DuAnTotNghiep_Nhom4</display-name>
+
+    <!-- ========================================================= -->
+    <!-- Filters -->
+    <!-- ========================================================= -->
+
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>com.nhom4.hotel.filter.EncodingFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>LoginFilter</filter-name>
+        <filter-class>com.nhom4.hotel.filter.LoginFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>LoginFilter</filter-name>
+
+        <!-- Khách -->
+        <url-pattern>/bookings</url-pattern>
+        <url-pattern>/booking/*</url-pattern>
+        <url-pattern>/booking-confirm</url-pattern>
+        <url-pattern>/profile</url-pattern>
+
+        <!-- Lễ tân -->
+        <url-pattern>/checkin</url-pattern>
+        <url-pattern>/checkout</url-pattern>
+        <url-pattern>/invoices</url-pattern>
+
+        <!-- Admin -->
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    
+    <!-- ========================================================= -->
+    <!-- Home -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>HomeServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.HomeServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>HomeServlet</servlet-name>
+        <url-pattern>/home</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Authentication -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>AuthServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.AuthServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AuthServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <!-- Google OAuth -->
+    <servlet>
+        <servlet-name>GoogleOAuthServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.GoogleOAuthServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GoogleOAuthServlet</servlet-name>
+        <url-pattern>/oauth/google</url-pattern>
+        <url-pattern>/oauth/google/callback</url-pattern>
+    </servlet-mapping>
+
+    <!-- GitHub OAuth -->
+    <servlet>
+        <servlet-name>GitHubOAuthServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.GitHubOAuthServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GitHubOAuthServlet</servlet-name>
+        <url-pattern>/oauth/github</url-pattern>
+        <url-pattern>/oauth/github/callback</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.LogoutServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Room -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>RoomServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.RoomServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RoomServlet</servlet-name>
+        <url-pattern>/rooms</url-pattern>
+        <url-pattern>/room/detail</url-pattern>
+
+        <url-pattern>/admin/rooms</url-pattern>
+        <url-pattern>/admin/rooms/form</url-pattern>
+        <url-pattern>/admin/rooms/save</url-pattern>
+        <url-pattern>/admin/rooms/delete</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Room Type -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>LoaiPhongServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.LoaiPhongServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LoaiPhongServlet</servlet-name>
+        <url-pattern>/admin/types</url-pattern>
+        <url-pattern>/admin/types/save</url-pattern>
+        <url-pattern>/admin/types/delete</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Booking -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>BookingServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.BookingServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>BookingServlet</servlet-name>
+        <url-pattern>/booking/create</url-pattern>
+        <url-pattern>/bookings</url-pattern>
+        <url-pattern>/booking/status</url-pattern>
+    </servlet-mapping>
+
+    <!-- Thanh toán online -->
+    <servlet>
+        <servlet-name>BookingPaymentServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.BookingPaymentServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>BookingPaymentServlet</servlet-name>
+        <url-pattern>/booking/payment</url-pattern>
+    </servlet-mapping>
+
+    <!-- Xác nhận đặt phòng -->
+    <servlet>
+        <servlet-name>BookingConfirmServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.BookingConfirmServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>BookingConfirmServlet</servlet-name>
+        <url-pattern>/booking-confirm</url-pattern>
+    </servlet-mapping>
+
+    <!-- Quản lý đặt phòng -->
+    <servlet>
+        <servlet-name>BookingManagementServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.BookingManagementServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>BookingManagementServlet</servlet-name>
+        <url-pattern>/admin/bookings</url-pattern>
+        <url-pattern>/admin/bookings/status</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Invoice -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>PaymentServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.PaymentServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>PaymentServlet</servlet-name>
+        <url-pattern>/invoices</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Check In -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>CheckInServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.CheckInServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>CheckInServlet</servlet-name>
+        <url-pattern>/checkin</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Check Out -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>CheckOutServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.CheckOutServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>CheckOutServlet</servlet-name>
+        <url-pattern>/checkout</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+	<!-- Service - Khách hàng -->
+	<!-- ========================================================= -->
+	
+	<servlet>
+	    <servlet-name>DichVuServlet</servlet-name>
+	    <servlet-class>com.nhom4.hotel.servlet.DichVuServlet</servlet-class>
+	</servlet>
+	
+	<servlet-mapping>
+	    <servlet-name>DichVuServlet</servlet-name>
+	    <url-pattern>/dich-vu</url-pattern>
+	</servlet-mapping>
+	
+	
+	<!-- ========================================================= -->
+	<!-- Service Management - Admin -->
+	<!-- ========================================================= -->
+	
+	<servlet>
+	    <servlet-name>AdminDichVuServlet</servlet-name>
+	    <servlet-class>com.nhom4.hotel.servlet.AdminDichVuServlet</servlet-class>
+	</servlet>
+	
+	<servlet-mapping>
+	    <servlet-name>AdminDichVuServlet</servlet-name>
+	    <url-pattern>/admin/services</url-pattern>
+	    <url-pattern>/admin/services/edit</url-pattern>
+	    <url-pattern>/admin/services/delete</url-pattern>
+	</servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Service Usage -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>SuDungDichVuServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.SuDungDichVuServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>SuDungDichVuServlet</servlet-name>
+        <url-pattern>/admin/su-dung-dich-vu</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- User -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>UserServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.UserServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>UserServlet</servlet-name>
+        <url-pattern>/admin/users</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Profile -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>ProfileServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.ProfileServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProfileServlet</servlet-name>
+        <url-pattern>/profile</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Report -->
+    <!-- ========================================================= -->
+
+    <servlet>
+        <servlet-name>ReportServlet</servlet-name>
+        <servlet-class>com.nhom4.hotel.servlet.ReportServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ReportServlet</servlet-name>
+        <url-pattern>/admin/reports</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Welcome -->
+    <!-- ========================================================= -->
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+    
+    <mime-mapping>
+	    <extension>svg</extension>
+	    <mime-type>image/svg+xml</mime-type>
+	</mime-mapping>
+
+	<mime-mapping>
+	    <extension>png</extension>
+	    <mime-type>image/png</mime-type>
+	</mime-mapping>
+
+</web-app>

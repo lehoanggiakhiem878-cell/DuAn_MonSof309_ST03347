@@ -1,0 +1,25 @@
+PLEIADES HOTEL - CAU HINH GOOGLE / GITHUB OAUTH
+
+1) Google Cloud Console -> OAuth Client (Web application)
+   Authorized redirect URI:
+   http://localhost:8080/DuAnTotNghiep_Nhom4/oauth/google/callback
+
+2) GitHub -> Settings -> Developer settings -> OAuth Apps
+   Authorization callback URL:
+   http://localhost:8080/DuAnTotNghiep_Nhom4/oauth/github/callback
+
+3) Trong Eclipse/Tomcat Launch Configuration -> Environment, them 4 bien:
+   GOOGLE_CLIENT_ID=<client id cua Google>
+   GOOGLE_CLIENT_SECRET=<client secret cua Google>
+   GITHUB_CLIENT_ID=<client id cua GitHub>
+   GITHUB_CLIENT_SECRET=<client secret cua GitHub>
+
+4) Maven -> Update Project de tai Gson 2.13.2.
+
+5) Clean Project + Clean Tomcat + restart.
+
+6) Mo /login hoac /register. Nut Google/GitHub dung chung co che:
+   - Email da co trong NguoiDung: dang nhap tai khoan do.
+   - Email chua co: tu tao tai khoan vai tro Khach hang va dang nhap.
+
+Luu y: KHONG dua Client Secret vao source code/GitHub.
